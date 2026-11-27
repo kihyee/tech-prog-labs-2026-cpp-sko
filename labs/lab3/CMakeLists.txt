@@ -39,4 +39,32 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/demo.cpp")
             "${CMAKE_CURRENT_SOURCE_DIR}"
     )
     target_link_libraries(lab3_demo PRIVATE nlohmann_json::nlohmann_json)
+
+endif ()
+include(CTest)
+if(BUILD_TESTING)
+    include(FetchContent)
+    FetchContent_Declare(googletest
+            GIT_REPOSITORY https://github.com/google/googletest.git
+            GIT_TAG v1.18.0
+            GIT_SHALLOW TRUE
+    )
+    set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+    FetchContent_MakeAvailable(googletest)
+
+    add_executable(lab3_tests
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../tests/dice_test.cpp
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../tests/barrier_handler_test.cpp
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../tests/evasion_handler_test.cpp
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../tests/caching_hero_repository_test.cpp
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../tests/file_hero_repository_test.cpp
+            ${LAB3_SOURCES}
+    )
+    target_include_directories(lab3_tests PRIVATE
+            "${CMAKE_CURRENT_SOURCE_DIR}/include"
+            "${CMAKE_CURRENT_SOURCE_DIR}"
+    )
+    target_link_libraries(lab3_tests PRIVATE GTest::gmock_main nlohmann_json::nlohmann_json)
+    include(GoogleTest)
+    gtest_discover_tests(lab3_tests)
 endif()

@@ -11,7 +11,7 @@ namespace lab3 {
             return "Осторожность";
         }
         std::string getDescription() const override {
-            return "при здоровье ниже 40% через раунд уходить в оборону";
+            return "при здоровье ниже 40% через раунд уходит в оборону";
         }
         Action chooseAction(int round, const Combatant &hero, const Combatant &) const override {
             return hero.getHealth() < hero.getMaxHealth() * 0.4 && round % 2 == 0 ? Action::DEFEND

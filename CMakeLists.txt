@@ -14,6 +14,7 @@ else()
 endif()
 
 add_subdirectory(labs/lab2)
+include(CTest)
 add_subdirectory(labs/lab3)
 add_subdirectory(labs/lab4)
 add_subdirectory(labs/lab5)
